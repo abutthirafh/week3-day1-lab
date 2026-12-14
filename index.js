@@ -1,4 +1,4 @@
-
+import dayjs from "dayjs";  
 // Import our storage functions.
 import { loadNotes, saveNotes } from "./storage.js";
 
@@ -28,7 +28,10 @@ if (command === "add") {
     } else {
 
         // Add the new note to the array.
-        notes.push(text);
+        notes.push({
+            text: text,
+            date: dayjs().format("YYYY-MM-DD HH:mm:ss")
+        });
 
         // Save the updated array.
         saveNotes(notes);
@@ -54,7 +57,9 @@ else if (command === "list") {
         // Print every note with its number.
         notes.forEach((note, index) => {
 
-            console.log(`${index + 1}. ${note}`);
+            console.log(
+                `${index + 1}. ${note.text} (Added: ${note.date})`
+            );
 
         });
     }
